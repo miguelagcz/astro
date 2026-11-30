@@ -124,6 +124,20 @@
   line-height: 1;
 }
 
+.home .banda h2 span {
+  display: block;
+  font-size: clamp(1.4rem, 4.7vw, 4.4rem);
+  letter-spacing: -.01em;
+}
+
+.home .banda h2 strong {
+  display: block;
+  margin-top: .3em;
+  color: var(--home-azul);
+  font-size: clamp(3.4rem, 9.5vw, 9rem);
+  letter-spacing: -.03em;
+}
+
 .home .banda h2::after {
   content: "";
   display: block;
