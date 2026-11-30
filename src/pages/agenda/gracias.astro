@@ -1,0 +1,11 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Solicitud recibida | Flova Media" description="Recibimos tu solicitud." path="/agenda/gracias" noindex>
+  <section class="wrap" style="padding-block:5rem;max-width:680px"><h1>¡Listo! Recibimos tu solicitud</h1><p style="margin-top:1rem;font-size:1.15rem">Te contactaremos por correo o teléfono para confirmar el horario de tu sesión de estrategia. Revisa también tu carpeta de spam.</p><p style="margin-top:1.5rem"><a href="/blog">Mientras tanto, lee el blog →</a></p></section>
+</Base>
+<script>
+  import { track } from "../../scripts/track";
+  const k = "lead-agenda";
+  try { if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); track("generate_lead", { lead_origen: "agenda" }); } } catch { track("generate_lead", { lead_origen: "agenda" }); }
+</script>

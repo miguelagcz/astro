@@ -1,0 +1,31 @@
+---
+// Banner de consentimiento. Solo tiene efecto si hay GTM (PUBLIC_GTM_ID). Consent Mode v2.
+---
+<div class="consent" data-consent hidden role="dialog" aria-label="Preferencias de cookies">
+  <p>Usamos cookies de medición y publicidad solo si aceptas. Puedes cambiarlo cuando quieras. <a href="/politicas-de-privacidad">Política de privacidad</a></p>
+  <div><button type="button" data-consent-no>Rechazar</button><button type="button" data-consent-yes class="si">Aceptar</button></div>
+</div>
+<style>
+  .consent { position: fixed; inset: auto 1rem 1rem 1rem; max-width: 640px; margin-inline: auto; background: #111; color: #fff; padding: 1rem 1.25rem; border-radius: 14px; z-index: 90; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; font-size: .9rem; box-shadow: 0 10px 40px #0006; }
+  .consent[hidden] { display: none; }
+  .consent p { flex: 1 1 260px; } .consent a { color: var(--resalte); }
+  .consent button { padding: .6rem 1rem; border-radius: 999px; border: 1px solid #fff6; background: none; color: #fff; cursor: pointer; font-weight: 700; }
+  .consent .si { background: var(--azul); border-color: var(--azul); }
+</style>
+<script>
+  const KEY = "flova-consent";
+  const box = document.querySelector<HTMLElement>("[data-consent]")!;
+  const g = (window as any);
+  function aplicar(ok: boolean) {
+    const v = ok ? "granted" : "denied";
+    g.gtag?.("consent", "update", { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+  }
+  let guardado: string | null = null;
+  try { guardado = localStorage.getItem(KEY); } catch {}
+  if (guardado) aplicar(guardado === "1");
+  else if (typeof g.gtag === "function") box.hidden = false;
+  const fijar = (ok: boolean) => { try { localStorage.setItem(KEY, ok ? "1" : "0"); } catch {} aplicar(ok); box.hidden = true; };
+  box.querySelector("[data-consent-yes]")!.addEventListener("click", () => fijar(true));
+  box.querySelector("[data-consent-no]")!.addEventListener("click", () => fijar(false));
+  document.querySelectorAll("[data-consent-open]").forEach((b) => b.addEventListener("click", () => (box.hidden = false)));
+</script>

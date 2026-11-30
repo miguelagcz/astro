@@ -1,0 +1,15 @@
+---
+const { eyebrow, titulo, texto } = Astro.props;
+---
+<header class="ph"><div class="wrap">
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h1 data-hero-title>{titulo}</h1>
+  {texto && <p class="lead">{texto}</p>}
+  <slot />
+</div></header>
+<style>
+  .ph { background: #000; color: #fff; padding: 4.5rem 0 3.5rem; }
+  .eyebrow { color: var(--resalte); text-transform: uppercase; letter-spacing: .08em; font-weight: 800; font-size: .85rem; margin-bottom: .75rem; }
+  h1 { font-size: var(--fs-titulo); line-height: 1.05; max-width: 18ch; }
+  .lead { margin-top: 1.25rem; max-width: 60ch; font-size: var(--fs-texto); opacity: .88; }
+</style>

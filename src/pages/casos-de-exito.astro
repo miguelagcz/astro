@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaAgenda from "../components/CtaAgenda.astro";
+import testimonios from "../data/testimonios.json";
+---
+<Base title="Casos de éxito | Flova Media" description="Resultados y testimonios de clientes de Flova Media." path="/casos-de-exito">
+  <PageHero eyebrow="Casos de éxito" titulo="Lo que dicen nuestros clientes" />
+  <!-- PENDIENTE DE CONTENIDO: agregar casos con cifras reales y permiso del cliente (src/data/casos.json). No inventar datos. -->
+  <section id="resenas" class="wrap grid">{testimonios.map((t: any) => <figure><blockquote>{t.texto ?? t.quote ?? t.text}</blockquote><figcaption>{t.nombre ?? t.name}{(t.empresa ?? t.cargo ?? t.role) ? ` · ${t.empresa ?? t.cargo ?? t.role}` : ""}</figcaption></figure>)}</section>
+  <CtaAgenda />
+</Base>
+<style>.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));padding-block:3.5rem 0}figure{border:1px solid #0002;border-radius:16px;padding:1.5rem}blockquote{font-size:1.05rem;line-height:1.6}figcaption{margin-top:1rem;font-weight:800;font-size:.9rem}</style>

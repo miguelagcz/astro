@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+const servicios = [
+  ["Facebook Ads", "/facebook-ads"], ["Google Ads", "/google-ads"], ["SEO", "/seo"], ["Diseño web", "/diseno-web"], ["CRO", "/cro"],
+];
+const links = [["Casos de éxito", "/casos-de-exito"], ["Academia", "/academia"], ["Blog", "/blog"], ["Sobre nosotros", "/sobre-nosotros"]];
+---
+<header class="barra" data-header>
+  <nav class="wrap nav" aria-label="Principal">
+    <a href="/" class="logo" aria-label="Flova Media, inicio">
+      <Image src={logo} alt="Flova Media" width={160} height={30} loading="eager" />
+    </a>
+    <button class="burger" aria-expanded="false" aria-controls="menu" data-burger>
+      <span class="sr">Menú</span><i></i><i></i><i></i>
+    </button>
+    <ul id="menu" class="menu" data-menu>
+      <li class="sub">
+        <a href="/agencia">Agencia</a>
+        <ul class="submenu">{servicios.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul>
+      </li>
+      {links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}
+      <li><a class="cta" href="/agenda" data-track="header">Agenda una sesión</a></li>
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .barra { position: sticky; top: 0; z-index: 50; background: #000; color: #fff; transition: transform .35s ease; }
+  .barra.oculto { transform: translateY(-100%); }
+  .nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+  .logo img { height: 30px; width: auto; }
+  .menu { list-style: none; display: flex; gap: 2rem; font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .menu a { text-decoration: none; padding: .5rem 0; border-bottom: 2px solid transparent; }
+  .menu a:hover { border-color: var(--azul); }
+  .burger { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; }
+  .burger i { display: block; height: 2px; width: 24px; margin: 5px auto; background: #fff; transition: transform .25s, opacity .25s; }
+  .burger[aria-expanded="true"] i:nth-of-type(1) { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] i:nth-of-type(2) { opacity: 0; }
+  .burger[aria-expanded="true"] i:nth-of-type(3) { transform: translateY(-7px) rotate(-45deg); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @media (max-width: 860px) {
+    .burger { display: block; }
+    .menu { position: absolute; inset: 64px 0 auto 0; background: #000; flex-direction: column; gap: 0; padding: 1rem 1.25rem 1.5rem; display: none; }
+    .menu.abierto { display: flex; }
+    .menu a { display: block; padding: .9rem 0; font-size: 1rem; }
+  }
+  .sub { position: relative; }
+  .submenu { list-style: none; position: absolute; top: 100%; left: -1rem; min-width: 12rem; background: #111; padding: .5rem 1rem; display: none; border-radius: 0 0 10px 10px; }
+  .sub:hover .submenu, .sub:focus-within .submenu { display: block; }
+  .submenu a { display: block; padding: .5rem 0; font-weight: 600; }
+  .cta { background: var(--azul); padding: .6rem 1rem !important; border-radius: 999px; border: 0 !important; }
+  @media (max-width: 860px) { .submenu { position: static; display: block; background: none; padding: 0 0 0 1rem; } }
+</style>

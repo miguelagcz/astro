@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaAgenda from "../components/CtaAgenda.astro";
+import { servicios } from "../data/servicios";
+---
+<Base title="Agencia de crecimiento digital | Flova Media" description="Facebook Ads, Google Ads, SEO, diseño web y CRO para negocios que quieren crecer." path="/agencia">
+  <PageHero eyebrow="Agencia" titulo="Todo lo que tu negocio necesita para conseguir clientes" texto="Cinco servicios que se complementan: atraes, conviertes y mides." />
+  <section class="wrap grid">{servicios.map((s) => <a class="card" href={`/${s.slug}`}><h2>{s.nombre}</h2><p>{s.corto}</p><span>Ver servicio →</span></a>)}</section>
+  <CtaAgenda />
+</Base>
+<style>.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));padding-block:3.5rem 0}.card{border:1px solid #0002;border-radius:16px;padding:1.5rem;text-decoration:none;display:grid;gap:.6rem}.card:hover{border-color:var(--azul)}.card h2{font-size:1.5rem}.card span{color:var(--azul);font-weight:800}</style>

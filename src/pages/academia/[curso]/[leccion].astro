@@ -1,0 +1,13 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import a from "../../../data/academia.json";
+export function getStaticPaths() {
+  return a.cursos.flatMap((c) => (c.lecciones as any[]).map((l) => ({ params: { curso: c.slug, leccion: l.slug }, props: { c, l } })));
+}
+const { c, l } = Astro.props;
+---
+<Base title={`${l.titulo} | ${c.titulo}`} description={l.desc ?? c.desc} path={`/academia/${c.slug}/${l.slug}`}>
+  <PageHero eyebrow={c.titulo} titulo={l.titulo} />
+  <section class="wrap" style="padding-block:3rem"><p>{l.desc}</p></section>
+</Base>

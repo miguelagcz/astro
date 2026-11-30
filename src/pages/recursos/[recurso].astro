@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import FormField from "../../components/FormField.astro";
+import Bloques from "../../components/Bloques.astro";
+import recursos from "../../data/recursos.json";
+export function getStaticPaths() { return recursos.map((r) => ({ params: { recurso: r.slug }, props: { r } })); }
+const { r } = Astro.props;
+---
+<!-- Contenido migrado de los Ebook-*.html. noindex y fuera del menú, según el mapa. PENDIENTE: subir el PDF real y enviarlo desde Make (el repo no contiene PDFs). -->
+<Base title={`${r.titulo} gratis | Flova Media`} description={r.desc} path={`/recursos/${r.slug}`} noindex>
+  <section class="wrap rec">
+    <h1>{r.h1}</h1>
+    <form method="post" action="/api/lead" data-lead-form data-redirect="/gracias">
+      <input type="hidden" name="origen" value="recurso" /><input type="hidden" name="recurso" value={r.slug} />
+      <input name="web" type="text" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true" />
+      <FormField id="nombre" label="Nombre" required autocomplete="given-name" />
+      <FormField id="correo" label="Correo" type="email" required autocomplete="email" />
+      <button class="btn-form" type="submit">¡Mándame mi guía gratis ya!</button>
+      <p class="estado" role="status" aria-live="polite" data-estado></p>
+    </form>
+    <Bloques bloques={r.bloques} />
+  </section>
+</Base>
+<style>.rec{max-width:760px;padding-block:3rem}.rec h1{font-size:clamp(2rem,1rem+3vw,3.2rem);line-height:1.1;margin-bottom:2rem}</style>

@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /recursos/
+Disallow: /gracias
+Disallow: /agenda/gracias
+Disallow: /api/
+
+Sitemap: https://flovamedia.com/sitemap-index.xml

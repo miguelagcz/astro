@@ -1,0 +1,72 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Consent from "../components/Consent.astro";
+
+interface Props { title: string; description: string; path?: string; noindex?: boolean }
+const { title, description, path = "/", noindex = false } = Astro.props;
+const canonical = new URL(path, Astro.site).href;
+const GTM = import.meta.env.PUBLIC_GTM_ID; // vacío = no se carga nada
+
+const org = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://flovamedia.com/#organizacion",
+  name: "Flova Media",
+  url: "https://flovamedia.com/",
+  logo: "https://flovamedia.com/img/logob.png",
+  sameAs: [
+    "https://www.instagram.com/flova.media/",
+    "https://www.linkedin.com/company/flovamedia/",
+    "https://www.youtube.com/@FlovaMedia",
+  ],
+};
+---
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#000000" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    {GTM && (
+      <script is:inline define:vars={{ GTM }}>
+        // Consent Mode v2: todo denegado hasta que el banner de consentimiento lo cambie.
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function(){dataLayer.push(arguments)};
+        gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});
+        gtag("set","ads_data_redaction",true); gtag("set","url_passthrough",true);
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({"gtm.start":Date.now(),event:"gtm.js"});
+        var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;
+        j.src="https://www.googletagmanager.com/gtm.js?id="+i;f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer",GTM);
+      </script>
+    )}
+  </head>
+  <body>
+    {GTM && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido"><slot /></main>
+    <Footer />
+    {GTM && <Consent />}
+    <script>
+      import "../scripts/site";
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip { position: absolute; left: -999px; top: 0; background: #fff; padding: .6rem 1rem; z-index: 100; }
+  .skip:focus { left: 0; }
+</style>

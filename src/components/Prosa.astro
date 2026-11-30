@@ -1,0 +1,10 @@
+---
+// Lista de párrafos (HTML permitido: a, b, ins, br). Marca como "frase" los que van entre comillas.
+const { parrafos } = Astro.props as { parrafos: string[] };
+---
+<div class="texto">{parrafos.map((p) => <p set:html={p} />)}</div>
+<style is:global>
+  .texto { max-width: 720px; margin-inline: auto; font-size: var(--fs-texto); line-height: 1.65; }
+  .texto p { margin-bottom: 1rem; } .texto ins { text-decoration: none; background: var(--resalte); padding: 0 .25em; }
+  .texto a { color: var(--azul); }
+</style>

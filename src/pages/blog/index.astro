@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import Tarjeta from "../../components/TarjetaArticulo.astro";
+import { getCollection } from "astro:content";
+import { servicios } from "../../data/servicios";
+const arts = (await getCollection("blog")).sort((a, b) => +b.data.fecha - +a.data.fecha);
+const cats = servicios.filter((s) => arts.some((a) => a.data.categoria === s.categoria));
+---
+<Base title="Blog de marketing digital | Flova Media" description="Guías prácticas de Facebook Ads, Google Ads y SEO para negocios que quieren más clientes." path="/blog">
+  <PageHero eyebrow="Blog · Flova Media" titulo="Guías de marketing digital" texto="Google Ads, Facebook Ads, SEO y embudos de venta, explicados sin humo y aterrizados a inmobiliarias, empresas de energía solar y negocios de alto ticket." />
+  <section class="wrap sec">
+    <h2>Empieza aquí</h2><p>Si es tu primera vez, estas tres guías cubren las bases de cada canal.</p>
+    <div class="grid">{arts.filter((a) => a.data.pilar).map((a) => <Tarjeta a={a} />)}</div>
+    <h2 style="margin-top:3rem">Todos los artículos</h2><p>Filtra por el servicio que te interesa.</p>
+    <nav class="filtros" aria-label="Categorías"><a href="/blog" aria-current="page">Todos</a>{cats.map((c) => <a href={`/blog/categoria/${c.slug}`}>{c.nombre}</a>)}</nav>
+    <div class="grid">{arts.map((a) => <Tarjeta a={a} />)}</div>
+  </section>
+</Base>
+<style>
+  .sec { padding-block: 3rem; } .filtros { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .filtros a { padding: .5rem 1rem; border-radius: 999px; border: 1px solid #0003; text-decoration: none; font-weight: 700; font-size: .9rem; }
+  .filtros a[aria-current] { background: #000; color: #fff; }
+  .grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+</style>

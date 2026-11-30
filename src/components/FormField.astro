@@ -1,0 +1,6 @@
+---
+const { id, label, type = "text", required = false, autocomplete, textarea = false } = Astro.props;
+---
+<div class="f"><label for={id}>{label}{required && " *"}</label>
+{textarea ? <textarea id={id} name={id} required={required} rows="5" maxlength="1500"></textarea> : <input id={id} name={id} type={type} required={required} autocomplete={autocomplete} maxlength="200" />}</div>
+<style is:global>.f{display:grid;gap:.35rem;margin-bottom:1rem}.f label{font-weight:700}.f input,.f textarea{padding:.85rem 1rem;border:1px solid #0004;border-radius:10px;font:inherit;width:100%}.trampa{position:absolute;left:-9999px}.estado{min-height:1.4em;margin-top:.75rem;font-weight:700}.btn-form{background:var(--azul);color:#fff;border:0;padding:1rem 2rem;border-radius:999px;font:inherit;font-weight:800;cursor:pointer}</style>

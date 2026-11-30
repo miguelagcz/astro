@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Gracias | Flova Media" description="Gracias." path="/gracias" noindex>
+  <section class="wrap" style="padding-block:5rem;max-width:680px"><h1>¡Gracias!</h1><p style="margin-top:1rem;font-size:1.15rem">Recibimos tus datos. Revisa tu correo (y la carpeta de spam) en unos minutos.</p><p style="margin-top:1.5rem"><a href="/blog">Explora el blog →</a></p></section>
+</Base>
+<script>
+  import { track } from "../scripts/track";
+  const k = "lead-recurso";
+  try { if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, "1"); track("generate_lead", { lead_origen: "recurso" }); } } catch { track("generate_lead", { lead_origen: "recurso" }); }
+</script>

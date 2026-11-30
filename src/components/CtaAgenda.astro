@@ -1,0 +1,12 @@
+---
+const { titulo = "¿Quieres que revisemos tu caso?", texto = "Agenda una sesión de estrategia y vemos juntos cómo conseguir más clientes." } = Astro.props;
+---
+<section class="cta-final"><div class="wrap">
+  <h2>{titulo}</h2><p>{texto}</p>
+  <a class="btn" href="/agenda" data-track="cta_final">Agenda tu sesión de estrategia</a>
+</div></section>
+<style>
+  .cta-final { background: #000; color: #fff; text-align: center; padding: 4rem 0; margin-top: 4rem; }
+  .cta-final h2 { font-size: var(--fs-titulo); line-height: 1.1; margin-bottom: 1rem; }
+  .cta-final p { margin-bottom: 1.5rem; opacity: .85; }
+</style>

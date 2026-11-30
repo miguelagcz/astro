@@ -1,0 +1,12 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import a from "../../../data/academia.json";
+export function getStaticPaths() { return a.manuales.map((m) => ({ params: { manual: m.slug }, props: { m } })); }
+const { m } = Astro.props;
+---
+<!-- PENDIENTE DE CONTENIDO. noindex hasta que exista el manual. -->
+<Base title={`${m.titulo} | Academia Flova Media`} description={`${m.titulo}: próximamente.`} path={`/academia/manuales/${m.slug}`} noindex>
+  <PageHero eyebrow="Academia · Manuales" titulo={m.titulo} />
+  <section class="wrap" style="padding-block:3rem"><p>Este manual estará disponible próximamente.</p></section>
+</Base>

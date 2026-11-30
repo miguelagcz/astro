@@ -1,0 +1,121 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+const year = new Date().getFullYear();
+const social = [
+  { n: "Facebook", h: "https://www.facebook.com/profile.php?id=61572633061981", d: '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>' },
+  { n: "Instagram", h: "https://www.instagram.com/flova.media/", d: '<rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>' },
+  { n: "LinkedIn", h: "https://www.linkedin.com/company/flovamedia/", d: '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>' },
+  { n: "YouTube", h: "https://www.youtube.com/@FlovaMedia", d: '<path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/>' },
+];
+// Destinos de cada enlace del diseño. Los marcados "PENDIENTE" aún no tienen página propia.
+const empresa = [
+  ["Sobre nosotros", "/sobre-nosotros"], ["Casos de éxito", "/casos-de-exito"],
+  ["Reseñas", "/casos-de-exito#resenas"],
+  ["Únete al equipo", "/contacto"], // PENDIENTE: no hay página de empleo; mientras tanto va a contacto
+  ["Blog", "/blog"], ["Datos para IA", "/llms.txt"], ["Contáctanos", "/contacto"],
+];
+const agencia = [["Facebook Ads", "/facebook-ads"], ["Google Ads", "/google-ads"], ["SEO", "/seo"], ["Diseño web", "/diseno-web"], ["CRO", "/cro"]];
+---
+<footer class="pie">
+  <div class="pie__in">
+    <div class="marca">
+      <a href="/" class="marca__logo" aria-label="Flova Media, inicio"><Image src={logo} alt="Flova Media" width={160} height={30} loading="lazy" /></a>
+      <p class="lema">Conseguir Clientes Es Brutal.</p>
+      <address>Ciudad de México, México<br /><a href="tel:+525531940098">Tel: 55 3194 0098</a></address>
+      <ul class="redes" aria-label="Redes sociales">
+        {social.map((r) => (
+          <li><a href={r.h} target="_blank" rel="noopener noreferrer" aria-label={r.n}>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={r.d} />
+          </a></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="columnas">
+      <nav aria-labelledby="pie-empresa"><h2 id="pie-empresa">Empresa</h2>
+        <ul>{empresa.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></nav>
+      <nav aria-labelledby="pie-agencia"><h2 id="pie-agencia">Agencia</h2>
+        <ul>{agencia.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></nav>
+      <nav aria-labelledby="pie-academia"><h2 id="pie-academia">Academia</h2>
+        <ul>
+          <li>
+            <details class="cursos"><summary>Cursos gratis</summary>
+              <ul><li><a href="/academia/leads">Cómo conseguir leads</a></li></ul>
+            </details>
+          </li>
+          <li><a href="/academia#manuales">Manuales</a></li>
+          <li><a href="/academia#libros">Libros y ebooks</a></li>
+          <li><a href="/academia#herramientas">Herramientas</a></li>
+        </ul></nav>
+    </div>
+
+    <div class="cta">
+      <p>En FlovaMedia hacemos predecible conseguir clientes con Meta Ads, Google Ads y SEO para empresas que quieren escalar.</p>
+      <a class="btn-pie" href="/agenda" data-track="footer">Estoy Listo Para Escalar</a>
+    </div>
+  </div>
+
+  <div class="legal">
+    <p>Copyright © {year} FlovaMedia. Todos los derechos reservados.</p>
+    <p><a href="/terminos-de-uso">Términos de uso</a> <span aria-hidden="true">|</span> <a href="/politicas-de-privacidad">Aviso de privacidad</a> <span aria-hidden="true">|</span> <button type="button" class="linkbtn" data-consent-open>Cookies</button></p>
+  </div>
+</footer>
+
+<style>
+  /* Tamaños por rango (títulos / texto / legal). Valores leídos de la captura de diseño: ajustar aquí si difieren. */
+  .pie {
+    --t: 22px; --x: 16px; --l: 13px; --azul-pie: #2563ff;
+    background: #000; color: #fff; font-size: var(--x); line-height: 1.5;
+    padding-inline: clamp(1.25rem, 6vw, 7rem);
+  }
+  .pie a { color: inherit; text-decoration: none; }
+  .pie__in { max-width: 1500px; margin-inline: auto; padding-block: 3.5rem 2.5rem; display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+
+  .marca__logo img { height: 28px; width: auto; }
+  .lema { font-size: var(--t); font-weight: 800; line-height: 1.15; margin-block: 1.25rem; max-width: 12ch; }
+  address { font-style: normal; font-size: var(--x); }
+  address a:hover { text-decoration: underline; }
+  .redes { list-style: none; display: flex; gap: 1.1rem; margin-top: 1.25rem; }
+  .redes a { color: var(--azul-pie); display: grid; place-items: center; width: 28px; height: 28px; }
+  .redes a:hover { color: #fff; }
+
+  .columnas { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  .columnas h2 { font-size: var(--t); font-weight: 700; text-transform: none; letter-spacing: 0; margin: 0 0 .9rem; line-height: 1.2; }
+  .columnas ul { list-style: none; display: grid; gap: .55rem; }
+  .columnas a, .columnas summary { color: #d4d4d4; }
+  .columnas a:hover, .columnas summary:hover { color: #fff; text-decoration: underline; }
+  .cursos summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .4rem; }
+  .cursos summary::-webkit-details-marker { display: none; }
+  .cursos summary::after { content: ""; width: .5em; height: .5em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+  .cursos[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
+  .cursos ul { margin: .55rem 0 0 .9rem; }
+
+  .cta p { max-width: 36ch; }
+  .btn-pie { display: inline-block; margin-top: 1.25rem; background: var(--azul-pie); color: #fff !important; font-weight: 700; padding: .85rem 1.75rem; border-radius: 999px; text-align: center; }
+  .btn-pie:hover { background: #1d4fd8; }
+
+  .legal { text-align: center; color: #a3a3a3; font-size: var(--l); padding-block: 1.5rem 2rem; border-top: 1px solid #1f1f1f; }
+  .legal a:hover, .linkbtn:hover { color: #fff; text-decoration: underline; }
+  .legal p + p { margin-top: .25rem; }
+  .linkbtn { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+
+  /* 320 – 479 y 480 – 767: una sola columna; el botón ocupa todo el ancho */
+  @media (max-width: 767px) { .btn-pie { display: block; } }
+  @media (max-width: 479px) { .pie { padding-inline: 1.25rem; } }
+
+  /* 768 – 950: marca a la izquierda, texto y botón a la derecha; abajo tres columnas */
+  @media (min-width: 768px) {
+    .pie__in { grid-template-columns: 1fr 1fr; grid-template-areas: "marca cta" "columnas columnas"; align-items: start; }
+    .marca { grid-area: marca; } .cta { grid-area: cta; } .columnas { grid-area: columnas; grid-template-columns: repeat(3, 1fr); }
+  }
+  /* 951 – 1279 */
+  @media (min-width: 951px) { .pie { --t: 26px; --x: 18px; --l: 15px; } }
+  /* 1280 – 1599: todo en una fila */
+  @media (min-width: 1280px) {
+    .pie { --t: 28px; --x: 19px; --l: 16px; }
+    .pie__in { grid-template-columns: 1.1fr 2.6fr 1.3fr; grid-template-areas: "marca columnas cta"; gap: 3rem; padding-block: 4.5rem 3rem; }
+  }
+  /* 1600 en adelante */
+  @media (min-width: 1600px) { .pie { --t: 32px; --x: 23px; --l: 19px; } .pie__in { gap: 4.5rem; } }
+</style>

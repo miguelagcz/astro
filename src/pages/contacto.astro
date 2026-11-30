@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import FormField from "../components/FormField.astro";
+---
+<Base title="Contacto | Flova Media" description="Escríbenos o llámanos. Respondemos en horario laboral." path="/contacto">
+  <PageHero titulo="Ya era hora..." texto="Nosotros no te contactamos como cualquiera... Bueno, antes de decir más... sólo déjame decirte que lo hacemos con emoción." />
+  <section class="wrap sec">
+    <form method="post" action="/api/lead" data-lead-form data-ok="¡Gracias! Te respondemos pronto.">
+      <input type="hidden" name="origen" value="contacto" />
+      <input name="web" type="text" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true" />
+      <FormField id="nombre" label="Nombre" required autocomplete="given-name" />
+      <FormField id="apellido" label="Apellido" required autocomplete="family-name" />
+      <FormField id="correo" label="Correo electrónico" type="email" required autocomplete="email" />
+      <div class="f"><label for="pais">País *</label><select id="pais" name="pais" required><option value="">Selecciona</option>{["Canadá (+1)","México (+52)","Estados Unidos (+1)","Alemania (+49)","España (+34)","Francia (+33)","Italia (+39)","Portugal (+351)","Reino Unido (+44)","Suecia (+46)","Turquía (+90)"].map((p)=><option>{p}</option>)}</select></div>
+      <FormField id="telefono" label="Número de teléfono" type="tel" required autocomplete="tel" />
+      <FormField id="sitio" label="Página web" type="url" required />
+      <FormField id="presupuesto" label="Presupuesto" required />
+      <div class="f"><label for="necesidad">¿Qué necesitas? *</label><select id="necesidad" name="necesidad" required><option value="">Selecciona</option>{["Necesito más clientes","Necesito más prospectos","Necesito más tráfico a mi página","Necesito ayuda con mi tasa de conversión","Necesito mayor retorno de inversión de mi marketing","Necesito una página web","Necesito una tienda de e-commerce","Sólo vengo a ver..."].map((n)=><option>{n}</option>)}</select></div>
+      <FormField id="proyecto" label="Platícanos el proyecto en mente..." textarea />
+      <button class="btn-form" type="submit">Hablemos</button>
+      <p class="estado" role="status" aria-live="polite" data-estado></p>
+    </form>
+    <aside><h2>Si realmente deseas crecimiento para tu negocio</h2><p>Debes dejar de perder el tiempo y darle clic al botón.</p><h2>También puedes</h2><p>Llamarnos al <a href="tel:+525531940098">55 3194 0098</a> o <a href="/agenda">agendar una sesión de estrategia</a>.</p></aside>
+  </section>
+</Base>
+<style>.sec{padding-block:3rem;display:grid;gap:3rem;grid-template-columns:minmax(0,1fr) 300px}@media(max-width:800px){.sec{grid-template-columns:1fr}}aside h2{font-size:1.3rem;margin-bottom:.5rem}.f select{padding:.85rem 1rem;border:1px solid #0004;border-radius:10px;font:inherit;width:100%}</style>

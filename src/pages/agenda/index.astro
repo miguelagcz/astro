@@ -1,0 +1,119 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Agenda tu sesión de estrategia | Flova Media" description="Responde unas preguntas rápidas y agenda una sesión de estrategia gratuita con Flova Media." path="/agenda">
+  <section class="wrap ag">
+    <h1>Agenda tu sesión de estrategia</h1>
+    <form id="agenda" method="post" action="/api/lead" novalidate>
+      <input type="hidden" name="origen" value="agenda" />
+      <input name="web" type="text" tabindex="-1" autocomplete="off" class="trampa" aria-hidden="true" />
+      <p class="prog" aria-live="polite"><span data-paso-actual>1</span> de <span data-paso-total>9</span></p>
+
+      <fieldset data-paso><legend>¿Cuál es tu nombre?</legend><input name="nombre" autocomplete="given-name" required maxlength="100" /></fieldset>
+      <fieldset data-paso hidden><legend>¿Cuál es tu correo?</legend><input name="correo" type="email" autocomplete="email" required maxlength="200" /></fieldset>
+      <fieldset data-paso hidden><legend>¿Qué vendes?</legend><textarea name="vendes" rows="4" maxlength="1000" required></textarea></fieldset>
+      <fieldset data-paso hidden><legend>¿En qué país está tu negocio?</legend>
+        <select name="pais" required><option value="">Selecciona una opción</option><option value="mexico">México</option><option value="estadosUnidos">Estados Unidos</option><option value="otro">Otro</option></select>
+        <input name="paisOtro" placeholder="Escribe el país" hidden maxlength="80" />
+      </fieldset>
+      <fieldset data-paso hidden><legend>¿Qué marketing utilizas ahora mismo?</legend><p>Selecciona todo lo que aplique.</p>
+        {["Facebook Ads", "Google Ads", "SEO", "Otro", "Ninguno"].map((m) => <label class="op"><input type="checkbox" name="marketing" value={m} />{m}</label>)}
+      </fieldset>
+      <fieldset data-paso hidden data-presupuesto><legend>¿Cuánto es tu presupuesto mensual de marketing?</legend>
+        <select name="presupuesto" required><option value="">Selecciona una opción</option></select>
+      </fieldset>
+      <fieldset data-paso hidden><legend>¿Cuál es tu página web?</legend><input name="web_negocio" placeholder="https://" maxlength="200" /></fieldset>
+      <fieldset data-paso hidden data-ingresos><legend>¿Cuáles son los ingresos mensuales de tu negocio?</legend>
+        <select name="ingreso" required><option value="">Selecciona una opción</option></select>
+      </fieldset>
+      <fieldset data-paso hidden><legend>¿Cuándo te interesa empezar?</legend>
+        {["Inmediatamente", "En las próximas semanas", "3 - 4 semanas", "4 - 8 semanas", "8 semanas +", "Solo ando viendo..."].map((m) => <label class="op"><input type="radio" name="empezar" value={m} />{m}</label>)}
+      </fieldset>
+      <fieldset data-paso hidden><legend>Si calificas para una llamada, ¿serás puntual?</legend>
+        <label class="op"><input type="radio" name="puntual" value="si" />Sí</label><label class="op"><input type="radio" name="puntual" value="no" />No</label>
+      </fieldset>
+      <fieldset data-paso hidden><legend>¡Excelente! Últimos datos para agendar</legend>
+        <input name="apellido" placeholder="Apellido" required maxlength="100" /><input name="telefono" type="tel" placeholder="Teléfono con lada" required maxlength="30" autocomplete="tel" /><input name="empresa" placeholder="Empresa" required maxlength="120" />
+      </fieldset>
+      <p class="error" role="alert" data-error></p>
+      <div class="nav"><button type="button" data-atras class="sec2">Atrás</button><button type="button" data-sig class="btn-form">Siguiente</button></div>
+    </form>
+    <section data-descalificado hidden class="desc">
+      <h2>Por ahora este servicio no es para ti</h2>
+      <p>Nuestros sistemas están diseñados para negocios con un presupuesto de marketing más alto, y preferimos ser honestos antes que prometer resultados que con ese presupuesto no podríamos dar.</p>
+      <p>Mientras tanto, en el blog hay estrategias que puedes aplicar hoy.</p>
+      <p><a class="btn-form" href="/blog">Ver el blog</a> <a href="/">Volver al inicio</a></p>
+    </section>
+  </section>
+</Base>
+<style is:global>
+  .ag { max-width: 680px; padding-block: 3rem 5rem; } .ag h1 { font-size: clamp(1.8rem, 1rem + 3vw, 3rem); margin-bottom: 1.5rem; }
+  .ag fieldset { border: 0; display: grid; gap: .8rem; } .ag fieldset[hidden] { display: none; } .ag legend { font-size: 1.5rem; font-weight: 800; margin-bottom: 1rem; }
+  .ag input:not([type=checkbox]):not([type=radio]), .ag select, .ag textarea { padding: .9rem 1rem; border: 1px solid #0004; border-radius: 10px; font: inherit; width: 100%; }
+  .op { display: flex; gap: .75rem; align-items: center; border: 1px solid #0003; border-radius: 10px; padding: .85rem 1rem; cursor: pointer; } .op:has(input:checked) { border-color: var(--azul); background: #eaf3ff; }
+  .prog { opacity: .6; font-size: .9rem; margin-bottom: 1rem; } .nav { display: flex; gap: 1rem; margin-top: 1.5rem; } .error { color: #b00020; font-weight: 700; min-height: 1.4em; }
+  .sec2 { background: none; border: 1px solid #0004; padding: 1rem 1.6rem; border-radius: 999px; font: inherit; cursor: pointer; } .desc { background: #f1f5f9; padding: 2rem; border-radius: 16px; }
+  .desc .btn-form { display: inline-block; text-decoration: none; margin-right: 1rem; }
+</style>
+<script>
+  import { track } from "../../scripts/track";
+  const PRESU = { mxn: ["Abajo de $30,000 MXN", "$30,000 a $75,000 MXN", "$75,000 a $150,000 MXN", "$150,000 a $300,000 MXN", "$300,000 a $450,000 MXN", "$450,000+ MXN"],
+    usd: ["Abajo de $1,500 USD", "$1,500 a $4k USD", "$4k a $8k USD", "$8k a $16k USD", "$16k a $25k USD", "$25k+ USD"] };
+  const INGR = { mxn: ["Menos de $1M MXN", "$1M - $2M MXN", "$2M - $4M MXN", "$4M - $8M MXN", "$8M+ MXN"],
+    usd: ["Menos de $50k USD", "$50k - $100k USD", "$100k - $200k USD", "$200k - $400k USD", "$400k+ USD"] };
+  const form = document.querySelector<HTMLFormElement>("#agenda")!;
+  const pasos = [...form.querySelectorAll<HTMLElement>("[data-paso]")];
+  const err = form.querySelector<HTMLElement>("[data-error]")!;
+  const sig = form.querySelector<HTMLButtonElement>("[data-sig]")!;
+  const atras = form.querySelector<HTMLButtonElement>("[data-atras]")!;
+  const dl = (e: Record<string, unknown>) => { const { event, ...r } = e; track(String(event), r); };
+  let i = 0;
+  const pais = form.querySelector<HTMLSelectElement>("[name=pais]")!;
+  const paisOtro = form.querySelector<HTMLInputElement>("[name=paisOtro]")!;
+  const rellenar = (sel: string, name: string, lista: { mxn: string[]; usd: string[] }) => {
+    const s = form.querySelector<HTMLSelectElement>(`${sel} select`)!; const k = pais.value === "mexico" ? "mxn" : "usd";
+    s.innerHTML = '<option value="">Selecciona una opción</option>' + lista[k].map((t, n) => `<option value="${name}${n + 1}">${t}</option>`).join("");
+  };
+  pais.addEventListener("change", () => { paisOtro.hidden = pais.value !== "otro"; });
+  form.querySelector<HTMLElement>("[data-paso-total]")!.textContent = String(pasos.length);
+  function mostrar() {
+    pasos.forEach((p, n) => (p.hidden = n !== i)); err.textContent = "";
+    form.querySelector<HTMLElement>("[data-paso-actual]")!.textContent = String(i + 1);
+    atras.hidden = i === 0; sig.textContent = i === pasos.length - 1 ? "Enviar y agendar" : "Siguiente";
+    pasos[i].querySelector<HTMLElement>("input,select,textarea")?.focus();
+  }
+  function valido(): boolean {
+    const p = pasos[i];
+    for (const c of p.querySelectorAll<HTMLInputElement>("input[required],select[required],textarea[required]")) {
+      if (!c.value.trim() || !c.checkValidity()) { err.textContent = c.type === "email" ? "Escribe un correo válido." : "Completa este campo para continuar."; return false; }
+    }
+    if (p.querySelector("[name=empezar]") && !p.querySelector("[name=empezar]:checked")) { err.textContent = "Elige una opción."; return false; }
+    if (p.querySelector("[name=puntual]") && !p.querySelector("[name=puntual]:checked")) { err.textContent = "Elige una opción."; return false; }
+    if (!paisOtro.hidden && p.contains(paisOtro) && !paisOtro.value.trim()) { err.textContent = "Escribe el país."; return false; }
+    return true;
+  }
+  async function enviar(extra: Record<string, string> = {}) {
+    const d = new FormData(form); const o: Record<string, string> = {};
+    for (const [k, v] of d.entries()) o[k] = o[k] ? `${o[k]}, ${v}` : String(v);
+    Object.assign(o, extra); err.textContent = ""; sig.disabled = true;
+    try {
+      const r = await fetch(form.action, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(o) });
+      if (!r.ok) throw new Error(String(r.status));
+      location.href = "/agenda/gracias";
+    } catch { err.textContent = "No pudimos enviar tus datos. Revisa tu conexión e intenta de nuevo."; sig.disabled = false; }
+  }
+  sig.addEventListener("click", async () => {
+    if (!valido()) return;
+    if (pasos[i].hasAttribute("data-presupuesto") && form.querySelector<HTMLSelectElement>("[name=presupuesto]")!.value === "presu1") {
+      form.hidden = true; document.querySelector<HTMLElement>("[data-descalificado]")!.hidden = false; dl({ event: "agenda_descalificado" });
+      return;
+    }
+    if (i === pasos.length - 1) return enviar();
+    i++; if (pasos[i].hasAttribute("data-presupuesto")) rellenar("[data-presupuesto]", "presu", PRESU);
+    if (pasos[i].hasAttribute("data-ingresos")) rellenar("[data-ingresos]", "ingreso", INGR);
+    mostrar();
+  });
+  atras.addEventListener("click", () => { if (i > 0) { i--; mostrar(); } });
+  form.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.target as HTMLElement).tagName !== "TEXTAREA") { e.preventDefault(); sig.click(); } });
+  mostrar();
+</script>

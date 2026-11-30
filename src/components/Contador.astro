@@ -1,0 +1,20 @@
+---
+import home from "../data/home.json";
+const c = home.contador;
+---
+<section class="contador seccion" data-contador data-total={c.total} data-meta={c.meta}>
+  <div class="wrap">
+    <h2 data-reveal>{c.titulo}</h2>
+    <!-- Sin JS se ve la cifra final; con JS cuenta al entrar en pantalla. -->
+    <p class="cifra" data-cifra aria-label={`Más de ${c.total} ${c.unidad}`}>+${c.total} MDP</p>
+    <p>{c.texto}</p>
+    <ul class="stats">{c.stats.map((s) => <li><strong data-count={s.valor}>+{s.valor.toLocaleString("en-US")}</strong><span>{s.etiqueta}</span></li>)}</ul>
+    <p class="cierre">{c.cierre}</p>
+  </div>
+</section>
+<style>
+  .contador { background: #000; color: #fff; text-align: center; }
+  .cifra { font-size: clamp(3rem, 2rem + 8vw, 8rem); font-weight: 900; color: var(--resalte); line-height: 1; margin-block: 1rem; }
+  .stats { list-style: none; display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap; margin-block: 2rem; }
+  .stats strong { display: block; font-size: 2rem; } .cierre { font-weight: 800; }
+</style>

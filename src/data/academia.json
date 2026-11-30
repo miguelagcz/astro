@@ -1,0 +1,7 @@
+{
+ "cursos": [{"slug":"leads","titulo":"Cómo conseguir leads","desc":"Curso para atraer y calificar prospectos.","lecciones":[]}],
+ "manuales": [
+  {"slug":"facebook-ads","titulo":"Manual de Facebook Ads"},{"slug":"google-ads","titulo":"Manual de Google Ads"},{"slug":"seo","titulo":"Manual de SEO"},
+  {"slug":"diseno-web","titulo":"Manual de diseño web"},{"slug":"cro","titulo":"Manual de CRO"}
+ ]
+}

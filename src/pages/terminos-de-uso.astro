@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Bloques from "../components/Bloques.astro";
+import p from "../data/paginas.ts";
+const d = p["terminos-de-uso"];
+---
+<Base title="Términos de uso | Flova Media" description="Términos de uso de Flova Media." path="/terminos-de-uso">
+  <PageHero titulo="Términos de uso" />
+  <section class="wrap" style="padding-block:3rem"><Bloques bloques={d.bloques.filter((b: any) => b.t !== "h1")} /></section>
+</Base>

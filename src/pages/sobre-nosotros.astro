@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Bloques from "../components/Bloques.astro";
+import CtaAgenda from "../components/CtaAgenda.astro";
+import p from "../data/paginas.ts";
+const d = p["sobre-nosotros"]; const resto = d.bloques.filter((b: any) => b.t !== "h1");
+---
+<Base title={d.titulo} description={d.descripcion || "Quiénes somos y cómo trabajamos."} path="/sobre-nosotros">
+  <PageHero eyebrow="Sobre nosotros" titulo="Marketing con método, no con promesas" />
+  <section class="wrap" style="padding-top:3rem"><Bloques bloques={resto} /></section>
+  <CtaAgenda />
+</Base>

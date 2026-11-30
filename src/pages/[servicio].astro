@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Bloques from "../components/Bloques.astro";
+import CtaAgenda from "../components/CtaAgenda.astro";
+import { servicios } from "../data/servicios";
+import { getCollection } from "astro:content";
+import paginas from "../data/paginas.ts";
+
+export function getStaticPaths() {
+  return servicios.filter((s) => s.slug !== "cro").map((s) => ({ params: { servicio: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const data = paginas[s.slug];
+const h1 = data.bloques.find((b: any) => b.t === "h1");
+const resto = data.bloques.filter((b: any) => b !== h1);
+const arts = (await getCollection("blog")).filter((a) => a.data.categoria === s.categoria).sort((a, b) => +b.data.fecha - +a.data.fecha).slice(0, 3);
+---
+<Base title={data.titulo} description={data.descripcion || s.corto} path={`/${s.slug}`}>
+  <PageHero eyebrow={`Agencia · ${s.nombre}`} titulo={s.nombre === "SEO" ? "SEO para negocios que quieren clientes, no solo tráfico" : s.nombre === "Facebook Ads" ? "Facebook Ads que traen prospectos listos para comprar" : s.nombre === "Google Ads" ? "Google Ads para aparecer cuando ya te están buscando" : "Páginas que convierten visitas en clientes"} texto={s.corto}>
+    <a class="btn" href="/agenda">Agenda una sesión gratuita</a>
+  </PageHero>
+  <section class="wrap sec"><Bloques bloques={resto} /></section>
+  {arts.length > 0 && (
+    <section class="wrap sec">
+      <h2>Guías sobre {s.nombre}</h2>
+      <ul class="lista">{arts.map((a) => <li><a href={`/blog/${a.id}`}>{a.data.title}</a></li>)}</ul>
+      <p><a href={`/blog/categoria/${s.slug}`}>Ver todas las guías de {s.nombre} →</a></p>
+    </section>
+  )}
+  <CtaAgenda />
+</Base>
+<style>
+  .sec { padding-block: 3.5rem 0; } .lista { padding-left: 1.2rem; line-height: 2; }
+</style>

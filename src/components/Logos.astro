@@ -1,0 +1,16 @@
+---
+import home from "../data/home.json";
+---
+<!-- Carrusel CSS puro: la lista se duplica para el bucle; la copia es decorativa (aria-hidden). -->
+<div class="logos" aria-label="Marcas con las que hemos trabajado">
+  <div class="pista">
+    {[0, 1].map((n) => home.logos.map((src) => <img src={src} alt="" width="160" height="80" loading="lazy" aria-hidden={n === 1 ? "true" : undefined} />))}
+  </div>
+</div>
+<style>
+  .logos { overflow: hidden; padding-block: 1.5rem; }
+  .pista { display: flex; gap: 3rem; width: max-content; animation: marcha 40s linear infinite; }
+  .pista img { height: 56px; width: auto; filter: brightness(0) invert(1); opacity: .8; }
+  @keyframes marcha { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .pista { animation: none; flex-wrap: wrap; width: auto; justify-content: center; } }
+</style>

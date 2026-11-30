@@ -1,0 +1,11 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Bloques from "../components/Bloques.astro";
+import p from "../data/paginas.ts";
+const d = p["politicas-de-privacidad"];
+---
+<Base title="Política de privacidad | Flova Media" description="Política de privacidad de Flova Media." path="/politicas-de-privacidad">
+  <PageHero titulo="Política de privacidad" />
+  <section class="wrap" style="padding-block:3rem"><Bloques bloques={d.bloques.filter((b: any) => b.t !== "h1")} /></section>
+</Base>

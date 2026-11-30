@@ -1,0 +1,20 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import Tarjeta from "../../../components/TarjetaArticulo.astro";
+import { getCollection } from "astro:content";
+import { servicios } from "../../../data/servicios";
+export async function getStaticPaths() {
+  const arts = await getCollection("blog");
+  return servicios.filter((s) => arts.some((a) => a.data.categoria === s.categoria)).map((s) => ({
+    params: { servicio: s.slug }, props: { s, arts: arts.filter((a) => a.data.categoria === s.categoria).sort((a, b) => +b.data.fecha - +a.data.fecha) },
+  }));
+}
+const { s, arts } = Astro.props;
+---
+<Base title={`Guías de ${s.nombre} | Blog Flova Media`} description={`Artículos y guías sobre ${s.nombre}.`} path={`/blog/categoria/${s.slug}`}>
+  <PageHero eyebrow="Blog" titulo={`Guías de ${s.nombre}`} texto={s.corto} />
+  <section class="wrap sec"><div class="grid">{arts.map((a: any) => <Tarjeta a={a} />)}</div>
+  <p class="mas"><a href={`/${s.slug}`}>Conoce nuestro servicio de {s.nombre} →</a></p></section>
+</Base>
+<style>.sec{padding-block:3rem}.grid{display:grid;gap:2rem;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.mas{margin-top:2.5rem;font-weight:800}</style>

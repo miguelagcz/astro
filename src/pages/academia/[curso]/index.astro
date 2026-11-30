@@ -1,0 +1,14 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PageHero from "../../../components/PageHero.astro";
+import a from "../../../data/academia.json";
+export function getStaticPaths() { return a.cursos.map((c) => ({ params: { curso: c.slug }, props: { c } })); }
+const { c } = Astro.props;
+---
+<Base title={`${c.titulo} | Academia Flova Media`} description={c.desc} path={`/academia/${c.slug}`}>
+  <PageHero eyebrow="Academia" titulo={c.titulo} texto={c.desc} />
+  <!-- PENDIENTE DE CONTENIDO: agregar lecciones en src/data/academia.json (lecciones: [{slug,titulo,desc}]); cada una genera /academia/{curso}/{leccion}. -->
+  <section class="wrap" style="padding-block:3rem">
+    {c.lecciones.length ? <ol>{c.lecciones.map((l: any) => <li><a href={`/academia/${c.slug}/${l.slug}`}>{l.titulo}</a></li>)}</ol> : <p>Las lecciones estarán disponibles próximamente.</p>}
+  </section>
+</Base>
