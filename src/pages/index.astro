@@ -28,6 +28,16 @@ import home from "../data/home.json";
       </div>
     </section>
     <Contador />
+    <section class="proyectos-home" aria-labelledby="proyectos-home-titulo">
+      <div class="proyectos-home__wrap">
+        <h2 id="proyectos-home-titulo">El siguiente proyecto<br />será el tuyo</h2>
+        <div class="proyectos-home__grid" aria-label="Galería de proyectos">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div class="proyecto-placeholder" aria-label={`Espacio para imagen de proyecto ${i + 1}`}></div>
+          ))}
+        </div>
+      </div>
+    </section>
     <section class="home-copy">
       <div class="wrap">
         <h2>{home.nuestroTrabajo.titulo}</h2>
