@@ -31,10 +31,16 @@ import home from "../data/home.json";
     <section class="proyectos-home" aria-labelledby="proyectos-home-titulo">
       <div class="proyectos-home__wrap">
         <h2 id="proyectos-home-titulo">El siguiente proyecto<br />será el tuyo</h2>
-        <div class="proyectos-home__grid" aria-label="Galería de proyectos">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div class="proyecto-placeholder" aria-label={`Espacio para imagen de proyecto ${i + 1}`}></div>
-          ))}
+        <div class="proyectos-home__carousel" aria-label="Carrusel de proyectos">
+          <div class="proyectos-home__track">
+            {[0, 1].map((group) => (
+              <div class="proyectos-home__group" aria-hidden={group === 1 ? "true" : undefined}>
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <div class="proyecto-placeholder" aria-label={group === 0 ? `Espacio para imagen de proyecto ${i + 1}` : undefined}></div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
