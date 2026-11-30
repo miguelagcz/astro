@@ -1,4 +1,5 @@
 ---
+import "../styles/home.css";
 import Base from "../layouts/Base.astro";
 import Hero from "../components/Hero.astro";
 import Logos from "../components/Logos.astro";
@@ -10,25 +11,44 @@ import CtaAgenda from "../components/CtaAgenda.astro";
 import home from "../data/home.json";
 ---
 <Base title={home.title} description={home.description} path="/">
-  <Hero />
-  <section class="banda"><Logos /><h2>{home.lema}</h2></section>
-  <section class="seccion wrap"><Prosa parrafos={home.carta} /></section>
-  <section class="crece seccion"><div class="wrap">
-    <h2>{home.creceRapido.titulo}</h2><p>{home.creceRapido.texto}</p>
-    <video data-lazy-video={home.creceRapido.video} muted loop playsinline preload="none" aria-hidden="true" width="1280" height="720"></video>
-  </div></section>
-  <Contador />
-  <section class="seccion wrap"><h2 class="tit">{home.nuestroTrabajo.titulo}</h2><Prosa parrafos={home.nuestroTrabajo.parrafos} /></section>
-  <CtaAgenda titulo="Habla con nosotros y empieza a escalar" texto="Agenda una sesión de estrategia gratuita." />
-  <!-- GARANTÍA 90 DÍAS: texto migrado tal cual de version2. Requiere validación legal/comercial antes de publicar. -->
-  <section class="seccion wrap"><h2 class="tit">{home.garantia.titulo}</h2><Prosa parrafos={home.garantia.parrafos} /></section>
-  <section class="seccion wrap"><h2 class="tit">{home.crecimiento.titulo}</h2><Prosa parrafos={home.crecimiento.parrafos} /></section>
-  <Testimonios />
-  <Faq />
-  <CtaAgenda />
+  <div class="home">
+    <Hero />
+    <section class="banda">
+      <Logos />
+      <h2 class="tituloVender"><span>{home.lema.replace(/ vendan\.$/i, "")}</span><strong>Vendan.</strong></h2>
+    </section>
+    <section class="seccionCarta">
+      <Prosa parrafos={home.carta} />
+    </section>
+    <section class="crece">
+      <div class="wrap">
+        <h2>{home.creceRapido.titulo}</h2>
+        <p>{home.creceRapido.texto}</p>
+        <video data-lazy-video={home.creceRapido.video} muted loop playsinline preload="none" aria-hidden="true" width="1280" height="720"></video>
+      </div>
+    </section>
+    <Contador />
+    <section class="home-copy">
+      <div class="wrap">
+        <h2>{home.nuestroTrabajo.titulo}</h2>
+        <Prosa parrafos={home.nuestroTrabajo.parrafos} />
+      </div>
+    </section>
+    <CtaAgenda titulo="Habla con nosotros y empieza a escalar" texto="Agenda una sesión de estrategia gratuita." />
+    <section class="home-copy">
+      <div class="wrap">
+        <h2>{home.garantia.titulo}</h2>
+        <Prosa parrafos={home.garantia.parrafos} />
+      </div>
+    </section>
+    <section class="home-copy">
+      <div class="wrap">
+        <h2>{home.crecimiento.titulo}</h2>
+        <Prosa parrafos={home.crecimiento.parrafos} />
+      </div>
+    </section>
+    <Testimonios />
+    <Faq />
+    <CtaAgenda />
+  </div>
 </Base>
-<style>
-  .banda { background: #000; color: #fff; text-align: center; padding-bottom: 3rem; } .banda h2 { font-size: var(--fs-titulo); line-height: 1.05; padding-inline: 1rem; }
-  .crece { background: #0b1220; color: #fff; text-align: center; } .crece h2 { font-size: var(--fs-titulo); line-height: 1.1; } .crece p { max-width: 60ch; margin: 1rem auto 2rem; } .crece video { width: min(100%, 900px); border-radius: 14px; }
-  .tit { font-size: clamp(1.8rem, 1.2rem + 2.5vw, 3rem); line-height: 1.15; text-align: center; margin-bottom: 2rem; }
-</style>

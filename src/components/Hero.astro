@@ -3,7 +3,6 @@ import home from "../data/home.json";
 const h = home.hero;
 ---
 <section class="hero">
-  <!-- Video decorativo: sin audio, con portada; el texto se ve aunque el video no cargue. -->
   <video class="fondo" autoplay muted loop playsinline preload="metadata" poster={h.poster} width="1280" height="720" aria-hidden="true">
     <source src={h.video} type="video/webm" />
   </video>
@@ -13,11 +12,3 @@ const h = home.hero;
     <p data-reveal><a class="btn" href="/agenda" data-track="hero">Agenda tu sesión de estrategia</a></p>
   </div>
 </section>
-<style>
-  .hero { position: relative; min-height: 78vh; display: grid; align-items: center; color: #fff; background: #000; overflow: hidden; }
-  .fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
-  .cont { position: relative; padding-block: 5rem; max-width: var(--ancho); }
-  h1 { font-size: var(--fs-hero); line-height: 1; margin-bottom: 1.5rem; max-width: 12ch; }
-  p { max-width: 46ch; font-size: var(--fs-texto); margin-bottom: 1.5rem; }
-  @media (prefers-reduced-motion: reduce) { .fondo { display: none; } }
-</style>
