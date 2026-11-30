@@ -1,20 +1,39 @@
 ---
 import home from "../data/home.json";
 const c = home.contador;
+const progreso = Math.min((c.total / c.meta) * 100, 100);
 ---
 <section class="contador seccion" data-contador data-total={c.total} data-meta={c.meta}>
   <div class="wrap">
     <h2 data-reveal>{c.titulo}</h2>
-    <!-- Sin JS se ve la cifra final; con JS cuenta al entrar en pantalla. -->
-    <p class="cifra" data-cifra aria-label={`Más de ${c.total} ${c.unidad}`}>+${c.total} MDP</p>
-    <p>{c.texto}</p>
+    <p class="cifra" data-cifra aria-label={`Más de ${c.total} ${c.unidad}`}>
+      <span>+${c.total.toFixed(1)}</span><strong>MDP</strong>
+    </p>
+    <p class="contador-descripcion">{c.texto}</p>
+    <div class="contador-meta">
+      <div class="contador-meta__labels">
+        <strong>META 2027</strong>
+        <strong>$${c.meta.toLocaleString("en-US")} MDP</strong>
+      </div>
+      <div class="contador-meta__track" role="progressbar" aria-label="Progreso hacia la meta 2027" aria-valuemin="0" aria-valuemax={c.meta} aria-valuenow={c.total}>
+        <span style={`width: ${progreso}%`}></span>
+      </div>
+      <p class="cierre">{c.cierre}</p>
+    </div>
     <ul class="stats">{c.stats.map((s) => <li><strong data-count={s.valor}>+{s.valor.toLocaleString("en-US")}</strong><span>{s.etiqueta}</span></li>)}</ul>
-    <p class="cierre">{c.cierre}</p>
   </div>
 </section>
 <style>
-  .contador { background: #000; color: #fff; text-align: center; }
-  .cifra { font-size: clamp(3rem, 2rem + 8vw, 8rem); font-weight: 900; color: var(--resalte); line-height: 1; margin-block: 1rem; }
-  .stats { list-style: none; display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap; margin-block: 2rem; }
-  .stats strong { display: block; font-size: 2rem; } .cierre { font-weight: 800; }
+  .contador { background: #fff; color: #111; text-align: center; }
+  .cifra { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: .2em; margin-block: 1.5rem; color: var(--home-azul, #245cff); font-size: clamp(4rem, 12vw, 10rem); font-weight: 900; line-height: .95; letter-spacing: -.07em; }
+  .cifra strong { color: #111; font-size: .42em; letter-spacing: -.04em; }
+  .contador-descripcion { color: #85858d; font-size: clamp(1rem, 1.5vw, 1.25rem); }
+  .contador-meta { width: min(100%, 36rem); margin: 2.5rem auto 0; text-align: left; }
+  .contador-meta__labels { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .55rem; color: #111; font-size: .85rem; }
+  .contador-meta__track { height: 11px; overflow: hidden; border-radius: 99px; background: #e8eaf0; }
+  .contador-meta__track span { display: block; height: 100%; border-radius: inherit; background: var(--home-azul, #245cff); }
+  .contador-meta .cierre { margin-top: .75rem; color: #85858d; font-style: italic; text-align: center; }
+  .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 2.5rem; margin-block: 3rem 0; padding: 0; list-style: none; }
+  .stats strong { display: block; font-size: 2rem; color: var(--home-azul, #245cff); }
+  .stats span { color: #555; }
 </style>

@@ -67,20 +67,22 @@
 }
 
 .home .hero h1 {
-  max-width: 11ch;
-  margin: 0 auto .45em;
+  max-width: 12ch;
+  margin: 0 auto .32em;
   color: #fff;
-  font-size: clamp(2.6rem, 7.4vw, 7.5rem);
-  line-height: .98;
-  letter-spacing: -.05em;
+  font-size: clamp(2.8rem, 7.2vw, 7.2rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.025em;
 }
 
 .home .hero p {
-  max-width: 24em;
-  margin: 0 auto 1.5rem;
+  max-width: 34em;
+  margin: 0 auto;
   color: #fff;
-  font-size: clamp(1.05rem, 2.1vw, 1.75rem);
-  line-height: 1.35;
+  font-size: clamp(1rem, 1.65vw, 1.35rem);
+  line-height: 1.5;
+  font-weight: 400;
 }
 
 .home .btn {
@@ -248,8 +250,8 @@
 
 .home .contador.seccion {
   padding-block: clamp(4rem, 9vw, 8rem);
-  background: #000;
-  color: #fff;
+  background: #fff;
+  color: #111;
   text-align: center;
 }
 
@@ -259,11 +261,67 @@
 }
 
 .home .contador .cifra {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .2em;
   margin-block: 1.5rem;
-  color: #a7d4ff;
-  font-size: clamp(3rem, 2rem + 8vw, 8rem);
+  color: #245cff;
+  font-size: clamp(4rem, 12vw, 10rem);
   font-weight: 900;
-  line-height: 1;
+  line-height: .95;
+  letter-spacing: -.07em;
+}
+
+.home .contador .cifra strong {
+  color: #111;
+  font-size: .42em;
+  letter-spacing: -.04em;
+}
+
+.home .contador h2 {
+  color: #111;
+}
+
+.home .contador .contador-descripcion {
+  color: #85858d;
+}
+
+.home .contador .contador-meta {
+  width: min(100%, 36rem);
+  margin: 2.5rem auto 0;
+  text-align: left;
+}
+
+.home .contador .contador-meta__labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .55rem;
+  color: #111;
+  font-size: .85rem;
+}
+
+.home .contador .contador-meta__track {
+  height: 11px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #e8eaf0;
+}
+
+.home .contador .contador-meta__track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #245cff;
+}
+
+.home .contador .contador-meta .cierre {
+  margin-top: .75rem;
+  color: #85858d;
+  font-style: italic;
+  text-align: center;
 }
 
 .home .contador .stats {
@@ -454,8 +512,10 @@ body:has(.home) header[data-header] .burger[aria-expanded="true"] i:nth-of-type(
   }
 
   .home .hero h1 {
-    max-width: 9ch;
-    font-size: clamp(2.5rem, 12vw, 4.5rem);
+    max-width: 10ch;
+    font-size: clamp(2.7rem, 11vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -.02em;
   }
 
   .home .crece {
@@ -489,5 +549,75 @@ body:has(.home) header[data-header] .burger[aria-expanded="true"] i:nth-of-type(
 
   .home .btn {
     transition: none;
+  }
+}
+
+
+.home .proyectos-home {
+  padding: clamp(3.5rem, 7vw, 6rem) 1.25rem clamp(4rem, 8vw, 7rem);
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+
+.home .proyectos-home__wrap {
+  width: min(100%, 75rem);
+  margin-inline: auto;
+}
+
+.home .proyectos-home h2 {
+  margin: 0 auto clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(2rem, 4.2vw, 3.8rem);
+  line-height: 1.02;
+}
+
+.home .proyectos-home__carousel {
+  overflow: hidden;
+  width: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.home .proyectos-home__track {
+  display: flex;
+  width: max-content;
+  animation: home-projects 42s linear infinite;
+}
+
+.home .proyectos-home__group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: clamp(.75rem, 1.2vw, 1.25rem);
+  padding-right: clamp(.75rem, 1.2vw, 1.25rem);
+}
+
+.home .proyecto-placeholder {
+  flex: 0 0 clamp(220px, 25vw, 300px);
+  width: clamp(220px, 25vw, 300px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: .65rem;
+  background: #171717;
+}
+
+.home .proyectos-home__carousel:hover .proyectos-home__track {
+  animation-play-state: paused;
+}
+
+@keyframes home-projects {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 480px) {
+  .home .proyecto-placeholder {
+    flex-basis: 72vw;
+    width: 72vw;
+    border-radius: .45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .proyectos-home__track {
+    animation: none;
   }
 }
