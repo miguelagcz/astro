@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap");
+
 :root {
   --home-azul: #2061ff;
   --home-azul-hover: #4079ff;
@@ -230,7 +232,7 @@
   object-fit: cover;
 }
 
-.home .contador {
+.home .contador.seccion {
   padding-block: clamp(4rem, 9vw, 8rem);
   background: #000;
   color: #fff;
