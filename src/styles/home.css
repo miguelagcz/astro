@@ -67,20 +67,22 @@
 }
 
 .home .hero h1 {
-  max-width: 11ch;
-  margin: 0 auto .45em;
+  max-width: 12ch;
+  margin: 0 auto .32em;
   color: #fff;
-  font-size: clamp(2.6rem, 7.4vw, 7.5rem);
-  line-height: .98;
-  letter-spacing: -.05em;
+  font-size: clamp(2.8rem, 7.2vw, 7.2rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -.025em;
 }
 
 .home .hero p {
-  max-width: 24em;
-  margin: 0 auto 1.5rem;
+  max-width: 34em;
+  margin: 0 auto;
   color: #fff;
-  font-size: clamp(1.05rem, 2.1vw, 1.75rem);
-  line-height: 1.35;
+  font-size: clamp(1rem, 1.65vw, 1.35rem);
+  line-height: 1.5;
+  font-weight: 400;
 }
 
 .home .btn {
@@ -510,8 +512,10 @@ body:has(.home) header[data-header] .burger[aria-expanded="true"] i:nth-of-type(
   }
 
   .home .hero h1 {
-    max-width: 9ch;
-    font-size: clamp(2.5rem, 12vw, 4.5rem);
+    max-width: 10ch;
+    font-size: clamp(2.7rem, 11vw, 4.5rem);
+    line-height: 1.04;
+    letter-spacing: -.02em;
   }
 
   .home .crece {
